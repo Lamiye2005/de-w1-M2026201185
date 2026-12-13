@@ -4,7 +4,7 @@
 
 Tələbə ID: M2026201185 (generator üçün istifadə olunan rəqəm: 2026201185) · Qrup: M656a
 
-Data: sales\_2026201185.csv, 1 184 015 sətir, 48,02 MB, sütunlar: id, category, store, amount, sold\_at.
+Data: sales_2026201185.csv, 1 184 015 sətir, 48,02 MB, sütunlar: id, category, store, amount, sold_at.
 
 
 
@@ -30,7 +30,7 @@ Hər müddət 3 ölçmənin ortasıdır, mənim kompüterimdə ölçülüb (ilk 
 
 
 
-Mənim datamda ən səmərəli format \*\*Parquet zstd\*\*-dir: 5,81 MB, yəni CSV-dən 8,3 dəfə, snappy-dən təxminən 38% kiçikdir, oxuma müddəti eynidir. `amount` sütununu oxumaq 0,02 s çəkir, CSV-də 0,16 s (8 dəfə yavaş), JSONL-də 4,48 s (yüzlərlə dəfə yavaş). JSONL ən pis formatdır: 103,90 MB (CSV-dən 2,2 dəfə böyük), çünki hər sətirdə `"category":`, `"store":` kimi sütun adları təkrarlanır. Parquet isə sütun əsaslıdır, hər sütunun dəyərləri yan-yana yazılır və sıxışdırılır, yalnız lazım olan sütun oxunur.
+Mənim datamda ən səmərəli format **Parquet zstd**-dir: 5,81 MB, yəni CSV-dən 8,3 dəfə, snappy-dən təxminən 38% kiçikdir, oxuma müddəti eynidir. `amount` sütununu oxumaq 0,02 s çəkir, CSV-də 0,16 s (8 dəfə yavaş), JSONL-də 4,48 s (yüzlərlə dəfə yavaş). JSONL ən pis formatdır: 103,90 MB (CSV-dən 2,2 dəfə böyük), çünki hər sətirdə `"category":`, `"store":` kimi sütun adları təkrarlanır. Parquet isə sütun əsaslıdır, hər sütunun dəyərləri yan-yana yazılır və sıxışdırılır, yalnız lazım olan sütun oxunur.
 
 
 
@@ -46,7 +46,7 @@ Mənim datamda ən səmərəli format \*\*Parquet zstd\*\*-dir: 5,81 MB, yəni C
 
 
 
-1 184 015 sətirdən \*\*3 473-ü (0,29%)\*\* `amount` sütununda onluq nöqtə əvəzinə vergül ilə yazılıb (məsələn `45,5`). `float("45,5")` `ValueError` verir. Mən bu sətirləri atmadım: vergülü nöqtəyə çevirib məbləği cəmə əlavə etdim. Bu sətirlərin məbləği \*\*113 385,89\*\*-dur, ümumi cəmin (\*\*39 181 522,48\*\*) \*\*0,289%\*\*-i. Atsaydım, cəm bu qədər az çıxardı. Həm pandas, həm DuckDB `amount`-u mətn tipi (str / VARCHAR) kimi təxmin etdi, səbəb məhz bu sətirlərdir.
+1 184 015 sətirdən **3 473-ü (0,29%)** `amount` sütununda onluq nöqtə əvəzinə vergül ilə yazılıb (məsələn `45,5`). `float("45,5")` `ValueError` verir. Mən bu sətirləri atmadım: vergülü nöqtəyə çevirib məbləği cəmə əlavə etdim. Bu sətirlərin məbləği **113 385,89**-dur, ümumi cəmin (**39 181 522,48**) **0,289%**-i. Atsaydım, cəm bu qədər az çıxardı. Həm pandas, həm DuckDB `amount`-u mətn tipi (str / VARCHAR) kimi təxmin etdi, səbəb məhz bu sətirlərdir.
 
 
 
@@ -74,9 +74,9 @@ Mənim datamda ən səmərəli format \*\*Parquet zstd\*\*-dir: 5,81 MB, yəni C
 
 
 
-\- \*\*Faylı açmadan tanımaq:\*\* `Get-Content -TotalCount 5` (head-in əvəzi) ilə ilk sətirlərə baxıb vergüllü `store` və `amount` dəyərlərinin dırnaqda olduğunu kod yazmadan gördüm.
+- **Faylı açmadan tanımaq:** `Get-Content -TotalCount 5` (head-in əvəzi) ilə ilk sətirlərə baxıb vergüllü `store` və `amount` dəyərlərinin dırnaqda olduğunu kod yazmadan gördüm.
 
-\- \*\*Parquet metadata:\*\* `pyarrow.parquet.ParquetFile(...).metadata` faylın 2 row group-dan ibarət olduğunu, `amount`-un ZSTD ilə sıxışdırıldığını və birinci row group-da min/max-ın 0,2 / 2571,04 olduğunu göstərdi.
+- **Parquet metadata:** `pyarrow.parquet.ParquetFile(...).metadata` faylın 2 row group-dan ibarət olduğunu, `amount`-un ZSTD ilə sıxışdırıldığını və birinci row group-da min/max-ın 0,2 / 2571,04 olduğunu göstərdi.
 
-\- \*\*DuckDB tip təxmini:\*\* `DESCRIBE SELECT \* FROM '...csv'` `amount`-u VARCHAR, `sold\_at`-i DATE təxmin etdi; pandas `sold\_at`-i mətn saxladı.
+- **DuckDB tip təxmini:** `DESCRIBE SELECT * FROM '...csv'` `amount`-u VARCHAR, `sold_at`-i DATE təxmin etdi; pandas `sold_at`-i mətn saxladı.
 
